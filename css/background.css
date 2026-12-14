@@ -13,9 +13,3 @@
 }
 html { background: var(--blue); }
 #live-background { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
-#background-toggle {
-  position: fixed; right: 16px; bottom: 16px; z-index: 40; min-height: 44px; padding: 0 16px;
-  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink);
-  font: 600 14px/1 var(--sans, sans-serif); cursor: pointer;
-}
-#background-toggle:hover { background: var(--ink); color: var(--paper); }
