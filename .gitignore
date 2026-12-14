@@ -27,3 +27,6 @@ id_ed25519
 _preview.html
 *.log
 node_modules/
+
+# Local-only notes: open clearances and personal data. Never published.
+MD_Documents/PRIVATE_*.md
