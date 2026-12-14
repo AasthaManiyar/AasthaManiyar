@@ -307,15 +307,20 @@
   sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   sheet.addEventListener('close', () => { sheet.innerHTML = ''; if (opener) opener.focus({ preventScroll: true }); });
 
-  /* ---------- YouTube ---------- */
-  // Plays on the page once the site is online. Opened as a local file, YouTube refuses, so the link opens instead.
+  /* ---------- Clips that live on YouTube or Google Drive ---------- */
+  // Nothing is requested from either until a visitor clicks. Plays on the page once the
+  // site is online; opened as a local file, both refuse, so the link opens instead.
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('[data-youtube]');
+    const link = e.target.closest('[data-youtube], [data-drive]');
     if (!link || !location.protocol.startsWith('http') || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
+    const { youtube, drive } = link.dataset;
     const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1`;
+    frame.src = youtube
+      ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1`
+      : `https://drive.google.com/file/d/${drive}/preview`;
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.title = link.textContent.trim();
     const holder = document.createElement('div');

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Security. Every asset on this site is same-origin, so the policy below can stay
-     strict: no third-party script, style, font, image or media can load, and neither
-     can inline script. See CYBERSECURITY.md for what this covers and what it cannot. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<!-- Security. Script, style, font, image and media stay same-origin. The only
+     third party allowed is a video frame: the YouTube and Google Drive players,
+     and only once a visitor clicks a clip. See CYBERSECURITY.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://drive.google.com; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Aastha Maniyar, creative strategist and copywriter</title>
 <meta name="description" content="Portfolio of Aastha Maniyar: creative strategy, copywriting, events and production. Work for Asian Paints, Flipkart, Netflix, Nescafé, SBI Card and more.">
@@ -219,6 +219,7 @@
           <div class="more">
             <div class="words"><p>Written and directed a short film, “Will O’ The Wisp”. This was writing and film making beyond just advertising &lt;3</p><p class="role">Writer and director</p></div>
             <div class="media">
+              <a class="clip wide" data-drive="19v8Ca3HlMBN6HEWX8EF2H9VwErM9DUjn" href="https://drive.google.com/file/d/19v8Ca3HlMBN6HEWX8EF2H9VwErM9DUjn/view" target="_blank" rel="noopener"><img src="assets/images/wisp-film-poster.jpg" width="1280" height="720" alt="Title poster for the short film Will O’ The Wisp" loading="lazy" decoding="async"><span>Watch the film</span></a>
               <video controls preload="none" playsinline poster="assets/images/wisp-film-cover.jpg" width="1280" height="720" aria-label="Will O’ The Wisp crew video" src="assets/videos/wisp-film.mp4"></video>
               <video controls preload="none" playsinline poster="assets/images/wisp-set.jpg" width="562" height="1000" aria-label="Behind the scenes on set" src="assets/videos/wisp-set.mp4"></video>
               <img src="assets/images/wisp-poster.jpg" width="1312" height="1461" alt="Purple title poster for Will O’ The Wisp" loading="lazy" decoding="async" class="shot">

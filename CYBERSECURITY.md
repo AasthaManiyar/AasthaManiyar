@@ -40,7 +40,7 @@ that have a login or handle money. This one has neither.
 | # | Protection | Where | What it stops |
 |---|---|---|---|
 | S1 | HTTPS enforced | Both repos, Pages setting | Reading or altering the page in transit on public Wi-Fi |
-| S2 | Content Security Policy | `index.html` | An injected `<script>`, or any third-party script, style, font, image or media, from running or loading. Strict: no `unsafe-inline` anywhere |
+| S2 | Content Security Policy | `index.html` | An injected `<script>`, or any third-party script, style, font, image or media, from running or loading. Strict: no `unsafe-inline` anywhere. The one third party allowed is a video frame, named host by named host |
 | S3 | `Referrer-Policy` | `index.html` | Leaking the full URL to Instagram, YouTube and the other sites linked out to |
 | S4 | `rel="noopener"` on every outbound link | `index.html` | A linked page reaching back and redirecting this tab |
 | S5 | Secret scanning + push protection | `cnaxane/aastha-portfolio` | A key or token being committed, and GitHub blocks the push rather than reporting it afterwards |
@@ -61,13 +61,22 @@ what lets the policy be as tight as it is:
 ```
 default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self';
 font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none';
-frame-src 'none'; base-uri 'self'; form-action 'none';
-upgrade-insecure-requests
+frame-src https://www.youtube-nocookie.com https://www.youtube.com
+          https://drive.google.com;
+base-uri 'self'; form-action 'none'; upgrade-insecure-requests
 ```
 
-The policy was tested against the real page over HTTP, not assumed: every
-stylesheet, script, font, image and video loaded, and the browser reported
-no violations.
+`frame-src` is the single exception, and it is as narrow as it can be. Some
+of the work only exists on YouTube or in Google Drive, so those clips play
+in a frame. Three hosts are named; no wildcard, and no other directive is
+loosened. Every thumbnail is served from this repository, so neither host is
+contacted at all until a visitor clicks a clip to play it.
+
+The same-origin directives were tested against the real page over HTTP, not
+assumed: every stylesheet, script, font, image and video loaded, and the
+browser reported no violations. After any change to `frame-src`, open a
+clip over HTTP and check the console: a blocked frame renders as a grey box
+with a broken-file icon, which is the symptom to look for.
 
 **If you ever add a third-party embed** — a YouTube iframe, Google Fonts, an
 analytics snippet — it will be blocked and the page will look broken. That
