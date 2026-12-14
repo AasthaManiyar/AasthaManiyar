@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security. Every asset on this site is same-origin, so the policy below can stay
+     strict: no third-party script, style, font, image or media can load, and neither
+     can inline script. See CYBERSECURITY.md for what this covers and what it cannot. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Aastha Maniyar, creative strategist and copywriter</title>
 <meta name="description" content="Portfolio of Aastha Maniyar: creative strategy, copywriting, events and production. Work for Asian Paints, Flipkart, Netflix, Nescafé, SBI Card and more.">
 <meta name="theme-color" content="#364e89">
