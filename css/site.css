@@ -176,6 +176,8 @@ h1 { font-size: clamp(76px, min(15vw, 25vh), 250px); cursor: default; }
 .contact { background: var(--cream); color: var(--blue); padding: 14vh 0 18vh; }
 .mail { display: block; width: fit-content; margin-top: 6vh; font-size: clamp(30px, 6.1vw, 100px); font-weight: 800; line-height: 1; letter-spacing: -.045em; text-decoration-thickness: .05em; }
 .mail:hover { text-decoration-style: wavy; }
+.tel { display: block; width: fit-content; margin-top: 3.2vh; font-size: clamp(21px, 2.7vw, 44px); font-weight: 700; line-height: 1; letter-spacing: -.03em; text-decoration-thickness: .05em; }
+.tel:hover { text-decoration-style: wavy; }
 .contact ul { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: 7vh; font-size: 22px; font-weight: 600; }
 .contact li a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact li a:hover { text-decoration-thickness: 3px; }
